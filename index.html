@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProposalPro — Freelance Sales Machine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="header">
+      <div class="logo">Proposal<span>Pro</span></div>
+      <div class="tagline">From first contact to signed contract.</div>
+    </div>
+
+    <div class="api-section">
+      <div class="api-header">
+        <div class="api-label">Anthropic API Key</div>
+        <div class="api-status" id="api-status">Not saved</div>
+      </div>
+      <div class="api-row">
+        <input type="password" id="api-key" placeholder="sk-ant-api03-..." autocomplete="off">
+        <button class="api-save" onclick="saveKey()">Save key</button>
+      </div>
+      <div class="api-note">
+        Key stays on your device only — never sent anywhere except Anthropic's API.<br>
+        Get yours free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-label">Client details</div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="client-name">Client / business name</label>
+          <input type="text" id="client-name" placeholder="Mama Fina Foods">
+        </div>
+        <div class="field">
+          <label for="project-type">Project type</label>
+          <select id="project-type">
+            <option>Business website</option>
+            <option>E-commerce store</option>
+            <option>Landing page</option>
+            <option>Portfolio site</option>
+            <option>Web app</option>
+            <option>Redesign</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="details">What does the client need?</label>
+          <textarea id="details" placeholder="They sell food products in Nairobi and need an online store with M-Pesa payments"></textarea>
+        </div>
+        <div class="field">
+          <label for="location">Client location</label>
+          <input type="text" id="location" placeholder="Nairobi, Kenya">
+        </div>
+        <div class="field">
+          <label for="your-name">Your name</label>
+          <input type="text" id="your-name" placeholder="Frank">
+        </div>
+      </div>
+      <div id="error-box" class="error-box"></div>
+      <button class="gen-btn" id="gen-btn" onclick="generate()">Generate proposal + outreach →</button>
+    </div>
+
+    <div class="loading" id="loading">Writing your documents...</div>
+
+    <div class="results" id="results">
+      <div class="price-tag" id="price-tag"></div>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('proposal', this)">Proposal</button>
+        <button class="tab" onclick="showTab('cold', this)">Cold outreach</button>
+        <button class="tab" onclick="showTab('followup', this)">Follow-up</button>
+      </div>
+      <div class="output-card show" id="tab-proposal">
+        <div class="output-text" id="proposal-text"></div>
+        <button class="copy-btn" onclick="copyTab('proposal-text', this)">Copy</button>
+      </div>
+      <div class="output-card" id="tab-cold">
+        <div class="output-text" id="cold-text"></div>
+        <button class="copy-btn" onclick="copyTab('cold-text', this)">Copy</button>
+      </div>
+      <div class="output-card" id="tab-followup">
+        <div class="output-text" id="followup-text"></div>
+        <button class="copy-btn" onclick="copyTab('followup-text', this)">Copy</button>
+      </div>
+    </div>
+
+    <div class="footer">Built by <a href="https://github.com/FrankNasima" target="_blank">Frank Nasima</a> · Powered by Claude</div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
